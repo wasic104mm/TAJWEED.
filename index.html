@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مَكْتَبَةُ التَّجْوِيدِ | Tajweed Learning Hub</title>
+<meta name="claude:search" content="A Tajweed classroom and resource library. Upload PDFs, audio, video and links, browse Tajweed rules with Bangla explanations, write notes and track revision. Emerald and gold.">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Serif+Bengali:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf8f2;--card:#fff;--tx:#1c2b25;--g:#0b6b4f;--gold:#b8902f;--ln:#e4dcc6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a15;--card:#14261f;--tx:#e8efe9;--g:#3fbf93;--gold:#d8b45a;--ln:#27423a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1a15;--card:#14261f;--tx:#e8efe9;--g:#3fbf93;--gold:#d8b45a;--ln:#27423a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,'Noto Serif Bengali',sans-serif}
+header{text-align:center;padding:14px;border-bottom:3px double var(--gold);background:radial-gradient(circle,var(--gold) 1px,transparent 1.5px) 0 0/18px 18px}
+h1,h2,h3{color:var(--g);margin:.4em 0}
+.ar{font-family:Amiri,serif;direction:rtl;font-size:1.5em;line-height:1.9}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px;justify-content:safe center}
+main{max-width:960px;margin:auto;padding:12px}
+button,input,select,textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--ln);border-radius:8px;padding:7px 11px;max-width:100%}
+button{cursor:pointer;white-space:nowrap}
+.p{background:var(--g);color:var(--bg);border-color:var(--g)}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.c{background:var(--card);border:1px solid var(--ln);border-top:3px solid var(--gold);border-radius:12px;padding:12px;margin-bottom:10px;overflow-wrap:anywhere}
+.full{display:grid;gap:8px}
+#ed{min-height:260px;overflow-x:auto}#ed img,.c img,.c video,canvas{max-width:100%}td{border:1px solid var(--ln);padding:6px;min-width:70px}
+audio{width:100%}small{opacity:.7}
+.ro [data-go^="form"],.ro [data-del^="res:"],.ro [data-act="export"],.ro label:has(#imp){display:none}
+</style></head><body>
+<header><div class="ar">مَكْتَبَةُ التَّجْوِيدِ</div><h2>Tajweed Learning Hub</h2></header>
+<nav id="nav"></nav><main id="m">Loading…</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.4/purify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// ===== PASTE YOUR SUPABASE DETAILS HERE =====
+const SB_URL='', SB_KEY=''; // Project URL and anon public key
+// ============================================
+const sb=SB_URL&&SB_KEY?supabase.createClient(SB_URL,SB_KEY):null;let admin=!sb;
+// category | rows: Arabic ; English ; Bangla definition ; example ; reference
+const DATA=`Introduction to Tajweed
+التَّجْوِيد;Definition of Tajweed;প্রত্যেক হরফকে তার মাখরাজ থেকে হক ও মুস্তাহাক আদায় করে পড়া।
+فَضْلُ التَّجْوِيد;Importance of Tajweed;কুরআন শুদ্ধভাবে পড়া ও লাহন (ভুল) থেকে বাঁচার উপায়।;وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا;Al-Muzzammil 73:4
+آدَابُ التِّلَاوَة;Rules of Recitation;পবিত্রতা, ইস্তিআযা, বাসমালা, ধীরে ও মনোযোগে তিলাওয়াত।;فَإِذَا قَرَأْتَ الْقُرْآنَ فَاسْتَعِذْ بِاللَّهِ;An-Nahl 16:98
+الْمَخَارِجُ وَالصِّفَات;Makharij and Sifaat Overview;মাখরাজ হলো হরফ উচ্চারণের স্থান, সিফাত হলো হরফের গুণ।
+Makharij al-Huruf
+الْجَوْف;Al-Jawf;মুখ ও গলার খালি স্থান: মাদ্দের ا و ي।;نُوحِيهَا;Hud 11:49
+الْحَلْق;Al-Halq;কণ্ঠনালী: ء ه (নিচে), ع ح (মাঝে), غ خ (উপরে)।
+اللِّسَان;Al-Lisan;জিহ্বা: ق ك ج ش ي ض ل ن ر ط د ت ص ز س ظ ذ ث।
+الشَّفَتَان;Ash-Shafatan;দুই ঠোঁট: ف ب م و।
+الْخَيْشُوم;Al-Khayshum;নাকের বাঁশি: গুন্নাহর স্থান।
+الْحُرُوف;Individual Letter Pronunciation;২৯টি হরফের আলাদা উচ্চারণ অনুশীলন। অডিও এখানে যুক্ত করুন।
+Sifaat al-Huruf
+الْهَمْس وَالْجَهْر;Hams and Jahr;হামস: শ্বাস চালু থাকে (فحثه شخص سكت)। বাকিগুলো জাহর। বিপরীতযুক্ত সিফাত।
+الشِّدَّة وَالرِّخَاوَة وَالتَّوَسُّط;Shiddah, Rikhwah, Tawassut;শিদ্দাহ: أجد قط بكت। তাওয়াসসুত: لن عمر। বাকিগুলো রিখওয়াহ।
+الِاسْتِعْلَاء وَالِاسْتِفَال;Isti'la and Istifal;ইস্তি'লা: خص ضغط قظ। বাকিগুলো ইস্তিফাল।
+الْإِطْبَاق وَالِانْفِتَاح;Itbaq and Infitah;ইতবাক: ص ض ط ظ। বাকিগুলো ইনফিতাহ।
+الْقَلْقَلَة;Qalqalah (Sifah);বিপরীতহীন সিফাত: قطب جد।;أَحَدٌ;Al-Ikhlas 112:1
+صِفَاتٌ أُخْرَى;Other Characteristics;বিপরীতহীন: সফীর (ص ز س), লীন (و ي), ইনহিরাফ (ل ر), তাকরীর (ر), তাফাশশী (ش), ইস্তিতালাহ (ض)।
+Nun Sakinah and Tanween
+إِظْهَار حَلْقِيّ;Izhar Halqi;ء ه ع ح غ خ এর আগে নূন স্পষ্ট পড়া।;مِنْ هَادٍ;Ar-Ra'd 13:33
+إِدْغَام بِغُنَّة;Idgham with Ghunnah;ي ن م و তে গুন্নাহসহ মিলিয়ে পড়া (এক শব্দে হলে নয়)।;مَن يَقُولُ;Al-Baqarah 2:8
+إِدْغَام بِغَيْرِ غُنَّة;Idgham without Ghunnah;ل ر তে গুন্নাহ ছাড়া মিলানো।;مِن رَّبِّهِمْ;Al-Baqarah 2:5
+إِقْلَاب;Iqlab;ب এর আগে নূনকে মীমে বদলে গুন্নাহ।;مِن بَعْدِ;Al-Baqarah 2:27
+إِخْفَاء حَقِيقِيّ;Ikhfa Haqiqi;বাকি ১৫ হরফে গুন্নাহসহ গোপন করে পড়া।;مِن قَبْلِكَ;Al-Baqarah 2:4
+Mim Sakinah
+إِخْفَاء شَفَوِيّ;Ikhfa Shafawi;মীম সাকিনের পর ب: গুন্নাহসহ ইখফা।;تَرْمِيهِم بِحِجَارَةٍ;Al-Fil 105:4
+إِدْغَام شَفَوِيّ;Idgham Shafawi;মীম সাকিনের পর م: গুন্নাহসহ ইদগাম।;لَهُم مَّا يَشَاءُونَ;Az-Zumar 39:34
+إِظْهَار شَفَوِيّ;Izhar Shafawi;ب ও م ছাড়া অন্য হরফে মীম স্পষ্ট।;أَلَمْ تَرَ;Al-Fil 105:1
+Ahkam al-Madd
+مَدّ أَصْلِيّ;Madd Asli;কারণ ছাড়া স্বাভাবিক মাদ্দ, ২ হারাকাত।;نُوحِيهَا;Hud 11:49
+مَدّ فَرْعِيّ;Madd Far'i;হামযা বা সুকূনের কারণে অতিরিক্ত মাদ্দ।
+مَدّ مُتَّصِل;Madd Muttasil;একই শব্দে মাদ্দের পর হামযা: ৪–৫ হারাকাত।;جَاءَ;An-Nasr 110:1
+مَدّ مُنْفَصِل;Madd Munfasil;পরের শব্দে হামযা: হাফস (শাতিবিয়্যাহ) মতে ৪–৫।;إِنَّا أَعْطَيْنَاكَ;Al-Kawthar 108:1
+مَدّ لَازِم;Madd Lazim;মাদ্দের পর স্থায়ী সুকূন: ৬ হারাকাত।;الضَّالِّينَ;Al-Fatihah 1:7
+مَدّ عَارِض لِلسُّكُون;Madd Arid Lissukun;ওয়াকফের সাময়িক সুকূন: ২, ৪ বা ৬।;الْعَالَمِينَ;Al-Fatihah 1:2
+مَدّ اللِّين;Madd Lin;ফাতহার পর সাকিন و/ي, ওয়াকফে: ২, ৪ বা ৬।;قُرَيْشٍ;Quraysh 106:1
+مَدُود أُخْرَى;Other Madd (Badal, Iwad, Silah);যেমন বাদাল: হামযার পর মাদ্দ, ২ হারাকাত।;آمَنُوا;Al-Baqarah 2:9
+Other Tajweed Rules
+الْغُنَّة;Ghunnah;নাক থেকে আসা আওয়াজ, প্রায় ২ হারাকাত।
+نُون وَمِيم مُشَدَّدَتَان;Noon and Meem Mushaddad;তাশদীদযুক্ত ن ও م এ গুন্নাহ ওয়াজিব।;ثُمَّ;At-Takathur 102:4
+أَحْكَام الْقَلْقَلَة;Qalqalah Rules;সাকিন قطب جد এ প্রতিধ্বনি; ওয়াকফে বেশি স্পষ্ট।;أَحَدٌ;Al-Ikhlas 112:1
+التَّفْخِيم وَالتَّرْقِيق;Tafkhim and Tarqiq;মোটা ও পাতলা উচ্চারণ।;قَالَ;Al-Baqarah 2:30
+أَحْكَام اللَّام;Rules of Laam;লাম শামসী ইদগাম, কামারী ইযহার।;وَالشَّمْسِ · وَالْقَمَرِ;Ash-Shams 91:1–2
+أَحْكَام الرَّاء;Rules of Raa;সাধারণত যবর/পেশে মোটা, যেরে পাতলা; ব্যতিক্রম আছে।;رَبِّ · فِرْعَوْنَ;1:2 · 2:49
+هَمْزَة الْوَصْل وَالْقَطْع;Hamzatul Wasl and Qat';ওয়াসল শুরুতে পড়া হয়, মিলালে বাদ; কাত' সবসময় পড়া হয়।;اهْدِنَا · أَنْعَمْتَ;Al-Fatihah 1:6–7
+الْوَقْف وَالِابْتِدَاء;Waqf and Ibtida;কোথায় থামবেন ও কোথা থেকে শুরু করবেন।;لَا رَيْبَ ۛ فِيهِ;Al-Baqarah 2:2
+Practical Recitation
+تِلَاوَة السُّوَر;Surah-wise Practice;সূরাভিত্তিক তিলাওয়াত অনুশীলন।
+أَمْثِلَة صَوْتِيَّة;Audio Examples;উদাহরণ তিলাওয়াত।
+أَخْطَاء شَائِعَة;Common Mistakes;প্রচলিত উচ্চারণ ভুল।
+تَصْحِيحَات الْمُعَلِّم;Teacher's Corrections;উস্তাযের সংশোধন।
+تَسْجِيلَات التَّدْرِيب;Practice Recordings;নিজের অনুশীলন রেকর্ডিং।`;
+const R=[],CATS=[];for(const l of DATA.split('\n')){if(!l.includes(';')){CATS.push(l);continue}const[ar,en,bn,ex,ref]=l.split(';');R.push({id:en,cat:CATS.at(-1),ar,en,bn,ex,ref})}
+const TYPES=['PDF','Image','Audio','Video','YouTube','Drive link','Class note'],STAT=['Not started','Studied','Needs revision','Difficult'];
+const $=s=>document.querySelector(s),m=$('#m'),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+let db,items=new Map,dl=null,view=['home'],urls=[],q='',fc='',ft='';
+const local=(k,v)=>{if(db)try{const o=db.transaction('kv','readwrite').objectStore('kv');v===undefined?o.delete(k):o.put(v,k)}catch(x){}};
+const ok=r=>{if(r.error)throw r.error};
+const push=async(k,v)=>{try{const id=k.slice(4),t=sb.from('resources'),bin=sb.storage.from('files');
+if(v===undefined){const f=items.get('gone:'+id);ok(await t.delete().eq('id',id));if(f)await bin.remove([f.split('/files/')[1]]);return}
+if(v.file&&typeof v.file!=='string'){const p=id+'/'+Date.now()+'-'+(v.name||'file').replace(/[^\w.-]/g,'_');ok(await bin.upload(p,v.file));v.file=bin.getPublicUrl(p).data.publicUrl}
+const{fav,seen,...d}=v;ok(await t.upsert({id,data:d}));alertBar('Saved online ✓')}catch(x){alertBar('Online save failed: '+x.message)}};
+const tx=(k,v)=>{const old=items.get(k);if(v===undefined)items.delete(k);else items.set(k,v);
+if(sb&&k.startsWith('res:')){const id=k.slice(4);if(v)local('my:'+id,{fav:v.fav,seen:v.seen});
+if(admin){if(v===undefined){items.set('gone:'+id,old?.file);push(k)}else if(!old||Object.keys(v).some(n=>n!=='fav'&&n!=='seen'&&v[n]!==old[n]))push(k,v)}return}
+if(!db)return;try{const s=db.transaction('kv','readwrite');v===undefined?s.objectStore('kv').delete(k):s.objectStore('kv').put(v,k);s.onabort=()=>alertBar('Save failed: storage may be full')}catch(x){alertBar('Save failed')}};
+const alertBar=t=>m.insertAdjacentHTML('afterbegin',`<p class="c">${e(t)}</p>`);
+const all=p=>[...items].filter(([k])=>k.startsWith(p)).map(x=>x[1]);
+const res=()=>all('res:').sort((a,b)=>b.added-a.added),st=id=>items.get('st:'+id)||{};
+const opt=(a,v,first)=>(first?`<option value="">${first}</option>`:'')+a.map(x=>`<option ${x===v?'selected':''}>${e(x)}</option>`).join('');
+const card=r=>`<div class="c"><b>${e(r.title)}</b><br><small>${e(r.type)} · ${e(r.rule||r.cat)}${r.cls?' · Class '+e(r.cls):''}</small><br><button data-go="view|${r.id}">Open</button> <button data-fav="${r.id}">${r.fav?'★':'☆'}</button></div>`;
+const list=a=>a.length?`<div class="grid">${a.map(card).join('')}</div>`:'<p><small>Nothing here yet.</small></p>';
+const match=r=>{const x=R.find(y=>y.id===r.rule)||{};return(!fc||r.cat===fc)&&(!ft||r.type===ft)&&[r.title,r.desc,r.tags,r.teacher,'class '+r.cls,r.rule,r.cat,r.notes,x.ar,x.bn].join(' ').toLowerCase().includes(q.toLowerCase())};
+const found=()=>{const k=q.toLowerCase(),rr=q?R.filter(x=>[x.ar,x.en,x.bn,x.cat].join(' ').toLowerCase().includes(k)):[];return rr.map(x=>`<button data-go="rule|${e(x.id)}">${e(x.en)}</button> `).join('')+list(res().filter(match))};
+const V={
+home(){const a=res(),n=t=>a.filter(r=>r.type===t).length;return`<h3>Assalamu Alaikum! Welcome to Your Tajweed Learning Hub.</h3><button class="p" data-go="form">＋ Quick upload</button><p></p><div class="grid">${[['Resources',a.length],['PDF files',n('PDF')],['Audio',n('Audio')],['Video lectures',n('Video')+n('YouTube')],['Class notes',n('Class note')]].map(x=>`<div class="c"><h2>${x[1]}</h2>${x[0]}</div>`).join('')}</div><h3>Recently added</h3>${list(a.slice(0,6))}<h3>Recently viewed</h3>${list(a.filter(r=>r.seen).sort((x,y)=>y.seen-x.seen).slice(0,6))}<h3>Favorites</h3>${list(a.filter(r=>r.fav))}<p><button data-act="export">Export backup</button> <label>Restore backup <input type="file" id="imp" accept=".json"></label></p><p><small>${sb?'Shared library from your teacher. Notes and revision stay on your own device.':'Files are saved only in this browser on this device. Keep your originals and backups.'}</small></p>`},
+learn(){return CATS.map(c=>`<h3>${e(c)}</h3><div class="grid">${R.filter(x=>x.cat===c).map(x=>`<button class="c" data-go="rule|${e(x.id)}" style="white-space:normal"><div class="ar">${x.ar}</div>${e(x.en)}<br><small>${e(st(x.id).s||'')}</small></button>`).join('')}</div>`).join('')},
+rule(id){const x=R.find(y=>y.id===id),s=st(id),a=res().filter(r=>r.rule===id);return`<div class="c"><div class="ar">${x.ar}</div><h2>${e(x.en)}</h2><p lang="bn">${e(x.bn)}</p>${x.ex?`<div class="ar">${x.ex}</div><small>${e(x.ref)}</small>`:''}</div><div class="c full" data-st="${e(id)}">${[['detail','Detailed rules'],['mist','Common mistakes'],['teach','Teacher’s comments']].map(f=>`<label>${f[1]}<br><textarea ${admin?'':'readonly'} data-k="${f[0]}" rows="3" style="width:100%">${e(s[f[0]])}</textarea></label>`).join('')}<label>Status <select data-k="s">${opt(STAT,s.s)}</select></label><label>Revise on <input type="date" data-k="date" value="${e(s.date)}"></label><label>Practice progress <input type="range" data-k="prog" value="${+s.prog||0}"></label></div>${['Audio','PDF','Class note'].map(t=>`<h3>Related: ${t}</h3>${list(a.filter(r=>r.type===t))}`).join('')}<h3>Other materials</h3>${list(a.filter(r=>!['Audio','PDF','Class note'].includes(r.type)))}<button class="p" data-go="form||${e(id)}">＋ Add material</button>`},
+library(){return`<div class="full"><input id="q" placeholder="Search: rule, العربية, বাংলা, class, teacher, tag" value="${e(q)}"><div><select id="fc">${opt(CATS,fc,'All categories')}</select> <select id="ft">${opt(TYPES,ft,'All types')}</select> <button class="p" data-go="form">＋ Add</button></div></div><div id="out">${found()}</div>`},
+audio(){const a=res().filter(r=>r.type==='Audio');return'<h3>Audio library</h3>'+(a.length?a.map(r=>`<div class="c"><b>${e(r.title)}</b><br><small>${e(r.rule||r.cat)}</small>${player(r)}<button data-go="view|${r.id}">Details</button></div>`).join(''):'<p>Upload MP3 recordings to see them here.</p><button class="p" data-go="form">＋ Add audio</button>')},
+classes(){const a=res().filter(r=>r.cls);return'<h3>My Classes</h3>'+([...new Set(a.map(r=>r.cls))].sort((x,y)=>x-y).map(c=>{const g=a.filter(r=>r.cls===c);return`<h3>Class ${e(c)}</h3><p><small>${e([...new Set(g.flatMap(r=>[r.date,r.rule||r.cat,r.teacher,r.hw&&'Homework: '+r.hw]).filter(Boolean))].join(' · '))}</small></p>${list(g)}`}).join('')||'<p>Add a class number to a resource and it appears here.</p>')},
+track(){const done=R.filter(x=>st(x.id).s==='Studied').length;return`<h3>Revision: ${done}/${R.length} studied</h3><progress max="${R.length}" value="${done}" style="width:100%"></progress>`+STAT.slice(1).map(s=>`<h3>${s}</h3>`+(R.filter(x=>st(x.id).s===s).map(x=>`<div class="c"><button data-go="rule|${e(x.id)}">${e(x.en)}</button> <small>${e(st(x.id).date)} · ${+st(x.id).prog||0}%</small></div>`).join('')||'<small>None</small>')).join('')},
+notes(id){const n=items.get('note:'+id);if(!n)return`<h3>Study notes</h3><button class="p" data-act="newnote">＋ New note</button><p></p>${all('note:').map(x=>`<button data-go="notes|${x.id}">${e(x.title||'Untitled')}</button> `).join('')}`;return`<div class="full" data-note="${n.id}"><input id="nt" placeholder="Title" value="${e(n.title)}"><div>${[['bold','B'],['hiliteColor','Highlight'],['insertUnorderedList','• List'],['table','Table'],['quran','آية']].map(c=>`<button data-cmd="${c[0]}">${c[1]}</button>`).join(' ')} <label>Image <input type="file" accept="image/*" id="img"></label></div><div id="ed" class="c" contenteditable dir="auto">${DOMPurify.sanitize(n.html)}</div><small>Saves automatically.</small><button data-del="note:${n.id}">Delete note</button></div>`},
+form(id,rule){const r=items.get('res:'+id)||{rule};const rr=R.find(y=>y.id===r.rule);const f=(k,l,t='text')=>`<label>${l}<br><input name="${k}" type="${t}" value="${e(r[k])}" style="width:100%"></label>`;return`<h3>${r.id?'Edit':'Add'} resource</h3><form id="f" data-id="${r.id||''}" class="c full">${f('title','Title')}${f('desc','Description')}<label>Type<br><select name="type">${opt(TYPES,r.type)}</select></label><label>Category<br><select name="cat">${opt(CATS,r.cat||rr?.cat)}</select></label><label>Specific rule<br><select name="rule">${opt(R.map(x=>x.id),r.rule,'—')}</select></label>${f('teacher','Teacher')}${f('cls','Class number','number')}${f('date','Class date','date')}${f('tags','Tags')}${f('url','External link (YouTube, Drive)','url')}<label>File ${r.name?'(keep: '+e(r.name)+')':''}<br><input type="file" name="file" accept="application/pdf,image/*,audio/*,video/*"></label><label>Notes<br><textarea name="notes" rows="4" dir="auto" style="width:100%">${e(r.notes)}</textarea></label>${f('hw','Homework / practice task')}<button class="p">Save</button></form>`},
+view(id){const r=items.get('res:'+id);if(!r)return'Not found';let p='';if(r.file){const u=url(r.file);p=r.type==='Audio'?player(r,u):r.type==='Video'?`<video controls playsinline src="${u}"></video>`:r.type==='Image'?`<img src="${u}" alt="">`:r.type==='PDF'?'<div id="pdf">Loading PDF…</div>':''}return`<div class="c"><h2>${e(r.title)}</h2><p>${e(r.desc)}</p><small>${[r.type,r.rule,r.teacher,r.cls&&'Class '+r.cls,r.date,r.tags].filter(Boolean).map(e).join(' · ')}</small>${p}<p dir="auto" style="white-space:pre-wrap">${e(r.notes)}</p>${r.hw?`<p>Homework: ${e(r.hw)}</p>`:''}${/^https:\/\//.test(r.url)?`<p><a href="${e(r.url)}" target="_blank" rel="noopener" style="color:var(--g)">Open link ↗</a></p>`:''}<button data-go="form|${r.id}">Edit</button> ${typeof r.file==='string'?`<a class="p" style="padding:8px 12px;border-radius:8px" href="${e(r.file)}?download=${encodeURIComponent(r.name||'file')}">Download</a>`:r.file&&dl?`<button data-act="down|${r.id}">Download</button>`:''} <button data-del="res:${r.id}">Delete</button></div>`}};
+const url=b=>{if(typeof b==='string')return e(b);const u=URL.createObjectURL(b);urls.push(u);return u};
+const player=(r,u)=>r.file?`<audio controls src="${u||url(r.file)}"></audio><label>Speed <select class="spd">${opt(['0.5','0.75','1','1.25','1.5'],'1')}</select></label> <label><input type="checkbox" class="rep"> Repeat</label><br>`:'<p><small>Link only</small></p>';
+async function show(){urls.forEach(URL.revokeObjectURL);urls=[];const[v,a,b]=view;m.innerHTML=V[v](a,b);scrollTo(0,0);if($('#pdf'))try{const box=$('#pdf'),d=await pdfjsLib.getDocument(await(async f=>typeof f==='string'?{url:f}:{data:await f.arrayBuffer()})(items.get('res:'+a).file)).promise;box.textContent='';for(let i=1;i<=Math.min(d.numPages,40);i++){const pg=await d.getPage(i),vp=pg.getViewport({scale:1.6}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;box.append(c);await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise}if(d.numPages>40)box.append('First 40 pages shown.')}catch(x){$('#pdf')&&($('#pdf').textContent='Preview failed. Try Download.')}}
+const go=s=>{view=s.split('|');if(view[0]==='view'){const r=items.get('res:'+view[1]);if(r)tx('res:'+r.id,{...r,seen:Date.now()})}show()};
+const saveNote=()=>{const d=$('[data-note]');if(d)tx('note:'+d.dataset.note,{id:d.dataset.note,title:$('#nt').value,html:$('#ed').innerHTML})};
+document.addEventListener('click',async ev=>{const t=ev.target.closest('button');if(!t)return;const d=t.dataset;if(d.go)go(d.go);else if(d.fav){const r=items.get('res:'+d.fav);tx('res:'+r.id,{...r,fav:!r.fav});show()}else if(d.del){if(!d.sure){d.sure=1;t.textContent='Tap again to delete';return}tx(d.del);go(d.del[0]==='n'?'notes':'library')}else if(d.cmd){$('#ed').focus();const c=d.cmd;if(c==='table')document.execCommand('insertHTML',false,'<table><tr><td> </td><td> </td></tr><tr><td> </td><td> </td></tr></table><br>');else if(c==='quran')document.execCommand('insertHTML',false,'<div class="ar" dir="rtl">﴿ &nbsp; ﴾</div><br>');else document.execCommand(c,false,c==='hiliteColor'?'#f2d675':null);saveNote()}else if(d.act==='newnote'){const id=''+Date.now();tx('note:'+id,{id,title:'',html:''});go('notes|'+id)}else if(d.act){const[a,id]=d.act.split('|');try{if(a==='down'){const r=items.get('res:'+id);await dl.save({filename:r.name,data:r.file})}else{const out=[];for(const[k,v]of items){const o={...v};if(o.file)o.file=await new Promise(y=>{const f=new FileReader;f.onload=()=>y(f.result);f.readAsDataURL(o.file)});out.push([k,o])}await dl.save({filename:'tajweed-backup.json',data:JSON.stringify(out)})}}catch(x){alertBar('The file was not saved (cancelled, too large, or unavailable here).')}}});
+document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='q'){q=t.value;$('#out').innerHTML=found()}if(t.id==='nt'||t.id==='ed'||t.closest('#ed'))saveNote();const s=t.closest('[data-st]');if(s&&t.dataset.k){const id=s.dataset.st;tx('st:'+id,{...st(id),[t.dataset.k]:t.value})}});
+document.addEventListener('change',async ev=>{const t=ev.target;
+if(sb&&admin&&['detail','mist','teach'].includes(t.dataset.k)){const id=t.closest('[data-st]').dataset.st,{detail,mist,teach}=st(id),r=await sb.from('resources').upsert({id:'rule:'+id,data:{detail,mist,teach}});alertBar(r.error?r.error.message:'Saved online ✓')}if(t.id==='fc'){fc=t.value;show()}if(t.id==='ft'){ft=t.value;show()}if(t.className==='spd')t.closest('.c').querySelector('audio').playbackRate=+t.value;if(t.className==='rep')t.closest('.c').querySelector('audio').loop=t.checked;if(t.id==='img'&&t.files[0]){const f=new FileReader;f.onload=()=>{$('#ed').insertAdjacentHTML('beforeend',`<img src="${f.result}" alt="">`);saveNote()};f.readAsDataURL(t.files[0])}if(t.id==='imp'&&t.files[0])try{for(const[k,v]of JSON.parse(await t.files[0].text())){if(!/^(res|st|note):/.test(k))continue;if(v.id&&k[0]!=='s'&&!/^\d+$/.test(v.id))continue;if(v.file)v.file=dataBlob(v.file);tx(k,v)}show()}catch(x){alertBar('Could not read that backup.')}});
+const dataBlob=s=>{const[h,b]=s.split(',');return new Blob([Uint8Array.from(atob(b),c=>c.charCodeAt())],{type:h.slice(5).split(';')[0]})};
+document.addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target,o=Object.fromEntries(new FormData(f)),old=items.get('res:'+f.dataset.id)||{},file=o.file;delete o.file;const id=old.id||''+Date.now();const r={...old,...o,id,added:old.added||Date.now()};if(file&&file.size){r.file=file;r.name=file.name}r.title=r.title||r.name||'Untitled';tx('res:'+id,r);go('view|'+id)});
+$('#nav').innerHTML=[['home','Dashboard'],['learn','Learn'],['library','Library'],['audio','Audio'],['classes','My Classes'],['notes','Notes'],['track','Revision']].map(x=>`<button data-go="${x[0]}">${x[1]}</button>`).join('')+'<button id="th">☾</button>';
+$('#th').onclick=()=>{const h=document.documentElement,dark=h.dataset.theme?h.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;h.dataset.theme=dark?'light':'dark'};
+const login=()=>{m.innerHTML='<form id="lg" class="c full"><h3>Teacher sign in</h3><input name="email" type="email" placeholder="Email"><input name="password" type="password" placeholder="Password"><button class="p">Sign in</button></form>';$('#lg').onsubmit=async ev=>{ev.preventDefault();ev.stopPropagation();const r=await sb.auth.signInWithPassword(Object.fromEntries(new FormData(ev.target)));if(r.error)alertBar(r.error.message);else{history.replaceState(null,'',location.pathname);location.reload()}}};
+const cloud=async()=>{admin=!!(await sb.auth.getSession()).data.session;document.body.classList.toggle('ro',!admin);
+for(const k of [...items.keys()])if(k.startsWith('res:'))items.delete(k);
+const r=await sb.from('resources').select();ok(r);for(const{id,data}of r.data){if(id.startsWith('rule:')){const k='st:'+id.slice(5);items.set(k,{...items.get(k),...data})}else items.set('res:'+id,{...data,...items.get('my:'+id),id})}};
+(async()=>{try{db=await new Promise((y,n)=>{const r=indexedDB.open('tajweed',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>y(r.result);r.onerror=n});await new Promise((y,n)=>{const r=db.transaction('kv').objectStore('kv').openCursor();r.onsuccess=()=>{const c=r.result;if(c){items.set(c.key,c.value);c.continue()}else y()};r.onerror=n})}catch(x){db=null}if(sb)try{await cloud()}catch(x){alertBar('Could not load the online library.')}if(sb&&location.hash==='#admin'&&!admin)login();else show();if(!db)alertBar('Demo mode: this browser is not saving data.');dl=await window.claude?.use?.('downloads')||null})();
+</script></body></html>
