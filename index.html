@@ -38,8 +38,8 @@ header h2,header .ar{color:#fff;text-shadow:0 2px 8px #000}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 // ===== PASTE YOUR SUPABASE DETAILS HERE =====
-const SB_URL='https://joulesikgyovrcwqarah.supabase.co', SB_KEY='sb_publishable_Rwde0IXhF0Mp9EoDc9nJFg_S5bXUOeB'; // Project URL and anon public key
-const TEACHER='wasic104mm@gmail.com'; // your teacher sign-in email
+const SB_URL='', SB_KEY=''; // Project URL and anon public key
+const TEACHER=''; // your teacher sign-in email
 // ============================================
 const sb=SB_URL&&SB_KEY?supabase.createClient(SB_URL,SB_KEY):null;let admin=!sb,me;
 // category | rows: Arabic ; English ; Bangla definition ; example ; reference
@@ -97,6 +97,11 @@ Practical Recitation
 تَصْحِيحَات الْمُعَلِّم;Teacher's Corrections;উস্তাযের সংশোধন।
 تَسْجِيلَات التَّدْرِيب;Practice Recordings;নিজের অনুশীলন রেকর্ডিং।`;
 const R=[],CATS=[];for(const l of DATA.split('\n')){if(!l.includes(';')){CATS.push(l);continue}const[ar,en,bn,ex,ref]=l.split(';');R.push({id:en,cat:CATS.at(-1),ar,en,bn,ex,ref})}
+const CN='তাজবীদ পরিচিতি|মাখরাজুল হুরূফ|সিফাতুল হুরূফ|নূন সাকিন ও তানবীন|মীম সাকিন|মাদ্দের বিধান|অন্যান্য তাজবীদ নিয়ম|ব্যবহারিক তিলাওয়াত'.split('|');
+('তাজবীদের সংজ্ঞা|তাজবীদের গুরুত্ব|তিলাওয়াতের আদব|মাখরাজ ও সিফাত পরিচিতি|জাওফ|হলক (কণ্ঠনালী)|লিসান (জিহ্বা)|শাফাতান (দুই ঠোঁট)|খাইশূম (নাসিকামূল)|প্রতিটি হরফের উচ্চারণ|'
++'হামস ও জাহর|শিদ্দাহ, রিখওয়াহ ও তাওয়াসসুত|ইস্তি’লা ও ইস্তিফাল|ইতবাক ও ইনফিতাহ|কলকলাহ (সিফাত)|অন্যান্য সিফাত|ইযহার হালকী|গুন্নাহসহ ইদগাম|গুন্নাহ ছাড়া ইদগাম|ইকলাব|ইখফা হাকীকী|ইখফা শাফাবী|ইদগাম শাফাবী|ইযহার শাফাবী|'
++'মাদ্দে আসলী|মাদ্দে ফারঈ|মাদ্দে মুত্তাসিল|মাদ্দে মুনফাসিল|মাদ্দে লাযিম|মাদ্দে আরিয লিস-সুকূন|মাদ্দে লীন|অন্যান্য মাদ্দ|গুন্নাহ|নূন ও মীম মুশাদ্দাদ|কলকলাহর বিধান|তাফখীম ও তারকীক|লামের বিধান|রা-এর বিধান|হামযাতুল ওয়াসল ও কাত’|ওয়াকফ ও ইবতিদা|'
++'সূরাভিত্তিক অনুশীলন|অডিও উদাহরণ|সাধারণ ভুল|উস্তাযের সংশোধন|অনুশীলন রেকর্ডিং').split('|').forEach((n,i)=>R[i].n=n);
 const TYPES=['PDF','Image','Audio','Video','YouTube','Drive link','Class note'],STAT=['Not started','Studied','Needs revision','Difficult'];
 const $=s=>document.querySelector(s),m=$('#m'),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 let db,items=new Map,dl=null,view=['home'],urls=[],q='',fc='',ft='';
@@ -117,11 +122,11 @@ const opt=(a,v,first)=>(first?`<option value="">${first}</option>`:'')+a.map(x=>
 const card=r=>`<div class="c"><b>${e(r.title)}</b><br><small>${e(r.type)} · ${e(r.rule||r.cat)}${r.cls?' · Class '+e(r.cls):''}</small><br><button data-go="view|${r.id}">Open</button> <button data-fav="${r.id}">${r.fav?'★':'☆'}</button></div>`;
 const list=a=>a.length?`<div class="grid">${a.map(card).join('')}</div>`:'<p><small>Nothing here yet.</small></p>';
 const match=r=>{const x=R.find(y=>y.id===r.rule)||{};return(!fc||r.cat===fc)&&(!ft||r.type===ft)&&[r.title,r.desc,r.tags,r.teacher,'class '+r.cls,r.rule,r.cat,r.notes,x.ar,x.bn].join(' ').toLowerCase().includes(q.toLowerCase())};
-const found=()=>{const k=q.toLowerCase(),rr=q?R.filter(x=>[x.ar,x.en,x.bn,x.cat].join(' ').toLowerCase().includes(k)):[];return rr.map(x=>`<button data-go="rule|${e(x.id)}">${e(x.en)}</button> `).join('')+list(res().filter(match))};
+const found=()=>{const k=q.toLowerCase(),rr=q?R.filter(x=>[x.ar,x.en,x.n,x.bn,x.cat].join(' ').toLowerCase().includes(k)):[];return rr.map(x=>`<button data-go="rule|${e(x.id)}">${e(x.en)}</button> `).join('')+list(res().filter(match))};
 const V={
 home(){const a=res(),n=t=>a.filter(r=>r.type===t).length;return`<h3>Assalamu Alaikum! Welcome to Your Tajweed Learning Hub.</h3><button class="p" data-go="form">＋ Quick upload</button><p></p><div class="grid">${[['Resources',a.length],['PDF files',n('PDF')],['Audio',n('Audio')],['Video lectures',n('Video')+n('YouTube')],['Class notes',n('Class note')]].map(x=>`<div class="c"><h2>${x[1]}</h2>${x[0]}</div>`).join('')}</div><h3>Recently added</h3>${list(a.slice(0,6))}<h3>Recently viewed</h3>${list(a.filter(r=>r.seen).sort((x,y)=>y.seen-x.seen).slice(0,6))}<h3>Favorites</h3>${list(a.filter(r=>r.fav))}<p><button data-act="export">Export backup</button> <label>Restore backup <input type="file" id="imp" accept=".json"></label></p><p><small>${sb?'Shared library from your teacher. Notes and revision stay on your own device.':'Files are saved only in this browser on this device. Keep your originals and backups.'}</small></p>`},
-learn(){return CATS.map(c=>`<h3>${e(c)}</h3><div class="grid">${R.filter(x=>x.cat===c).map(x=>`<button class="c" data-go="rule|${e(x.id)}" style="white-space:normal"><div class="ar">${x.ar}</div>${e(x.en)}<br><small>${e(st(x.id).s||'')}</small></button>`).join('')}</div>`).join('')},
-rule(id){const x=R.find(y=>y.id===id),s=st(id),a=res().filter(r=>r.rule===id);return`<div class="c"><div class="ar">${x.ar}</div><h2>${e(x.en)}</h2><p lang="bn">${e(x.bn)}</p>${x.ex?`<div class="ar">${x.ex}</div><small>${e(x.ref)}</small>`:''}</div><div class="c full" data-st="${e(id)}">${[['detail','Detailed rules'],['mist','Common mistakes'],['teach','Teacher’s comments']].map(f=>`<label>${f[1]}<br><textarea ${admin?'':'readonly'} data-k="${f[0]}" rows="3" style="width:100%">${e(s[f[0]])}</textarea></label>`).join('')}<label>Status <select data-k="s">${opt(STAT,s.s)}</select></label><label>Revise on <input type="date" data-k="date" value="${e(s.date)}"></label><label>Practice progress <input type="range" data-k="prog" value="${+s.prog||0}"></label></div>${['Audio','PDF','Class note'].map(t=>`<h3>Related: ${t}</h3>${list(a.filter(r=>r.type===t))}`).join('')}<h3>Other materials</h3>${list(a.filter(r=>!['Audio','PDF','Class note'].includes(r.type)))}<button class="p" data-go="form||${e(id)}">＋ Add material</button>`},
+learn(){return CATS.map(c=>`<h3>${e(CN[CATS.indexOf(c)])}</h3><div class="grid">${R.filter(x=>x.cat===c).map(x=>`<button class="c" data-go="rule|${e(x.id)}" style="white-space:normal"><div class="ar">${x.ar}</div>${e(x.n)}<br><small>${e(st(x.id).s||'')}</small></button>`).join('')}</div>`).join('')},
+rule(id){const x=R.find(y=>y.id===id),s=st(id),a=res().filter(r=>r.rule===id);return`<div class="c"><div class="ar">${x.ar}</div><h2>${e(x.n)}</h2><p lang="bn">${e(x.bn)}</p>${x.ex?`<div class="ar">${x.ex}</div><small>${e(x.ref)}</small>`:''}</div><div class="c full" data-st="${e(id)}">${[['detail','Detailed rules'],['mist','Common mistakes'],['teach','Teacher’s comments']].map(f=>`<label>${f[1]}<br><textarea ${admin?'':'readonly'} data-k="${f[0]}" rows="3" style="width:100%">${e(s[f[0]])}</textarea></label>`).join('')}<label>Status <select data-k="s">${opt(STAT,s.s)}</select></label><label>Revise on <input type="date" data-k="date" value="${e(s.date)}"></label><label>Practice progress <input type="range" data-k="prog" value="${+s.prog||0}"></label></div>${['Audio','PDF','Class note'].map(t=>`<h3>Related: ${t}</h3>${list(a.filter(r=>r.type===t))}`).join('')}<h3>Other materials</h3>${list(a.filter(r=>!['Audio','PDF','Class note'].includes(r.type)))}<button class="p" data-go="form||${e(id)}">＋ Add material</button>`},
 library(){return`<div class="full"><input id="q" placeholder="Search: rule, العربية, বাংলা, class, teacher, tag" value="${e(q)}"><div><select id="fc">${opt(CATS,fc,'All categories')}</select> <select id="ft">${opt(TYPES,ft,'All types')}</select> <button class="p" data-go="form">＋ Add</button></div></div><div id="out">${found()}</div>`},
 audio(){const a=res().filter(r=>r.type==='Audio');return'<h3>Audio library</h3>'+(a.length?a.map(r=>`<div class="c"><b>${e(r.title)}</b><br><small>${e(r.rule||r.cat)}</small>${player(r)}<button data-go="view|${r.id}">Details</button></div>`).join(''):'<p>Upload MP3 recordings to see them here.</p><button class="p" data-go="form">＋ Add audio</button>')},
 classes(){const a=res().filter(r=>r.cls);return'<h3>My Classes</h3>'+([...new Set(a.map(r=>r.cls))].sort((x,y)=>x-y).map(c=>{const g=a.filter(r=>r.cls===c);return`<h3>Class ${e(c)}</h3><p><small>${e([...new Set(g.flatMap(r=>[r.date,r.rule||r.cat,r.teacher,r.hw&&'Homework: '+r.hw]).filter(Boolean))].join(' · '))}</small></p>${list(g)}`}).join('')||'<p>Add a class number to a resource and it appears here.</p>')},
@@ -214,7 +219,7 @@ const DAILY=[
 const home=V.home;
 V.home=()=>{const now=new Date(),f=(l,o={})=>new Intl.DateTimeFormat(l,{day:'numeric',month:'long',year:'numeric',...o}).format(now);
 const d=DAILY[Math.floor((now.getTime()-now.getTimezoneOffset()*6e4)/864e5)%DAILY.length];
-return `<div class="c" style="text-align:center"><b>${f('bn-BD',{weekday:'long'})}</b><br><small>হিজরি: ${f('bn-BD-u-ca-islamic-umalqura')}</small></div><div class="c" style="text-align:center"><h3>আজকের আয়াত / হাদিস</h3><div class="ar">${d[0]}</div><p>${d[1]}</p><small>${d[2]}</small></div>`+home()};
+return `<div class="c" style="text-align:center"><b>${f('bn-BD',{weekday:'long'})}</b><br><small>হিজরি: ${f('bn-BD-u-ca-islamic-umalqura').replace(' যুগ',' হিজরি')}</small></div><div class="c" style="text-align:center"><h3>আজকের আয়াত / হাদিস</h3><div class="ar">${d[0]}</div><p>${d[1]}</p><small>${d[2]}</small></div>`+home()};
 })();
 </script>
 <script>
