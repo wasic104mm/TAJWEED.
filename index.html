@@ -160,4 +160,34 @@ loadHw()}catch(x){btn.disabled=false;alertBar(x.message)}},true);
 document.addEventListener('click',async ev=>{const t=ev.target.closest('[data-hw]');if(!t)return;const{hw,id}=t.dataset;
 try{if(hw==='login')login();else if(hw==='out'){await sb.auth.signOut();location.reload()}else if(hw==='comment'){await run(sb.from('submissions').update({comment:$('#c'+id).value}).eq('id',id));t.textContent='Saved ✓'}else if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Tap again to delete'}else{await run(sb.from('homework').delete().eq('id',id));loadHw()}}catch(x){alertBar(x.message)}});
 $('#th').insertAdjacentHTML('beforebegin','<button data-go="hw">Homework</button>');
-</script></body></html>
+<script>
+(()=>{
+const D={'Dashboard':'ড্যাশবোর্ড','Learn':'শিখুন','Library':'লাইব্রেরি','Audio':'অডিও','My Classes':'আমার ক্লাস','Notes':'নোট','Revision':'রিভিশন','Homework':'হোমওয়ার্ক',
+'＋ Quick upload':'＋ দ্রুত আপলোড','Resources':'রিসোর্স','PDF files':'PDF ফাইল','Video lectures':'ভিডিও লেকচার','Class notes':'ক্লাস নোট','Recently added':'সম্প্রতি যোগ হয়েছে','Recently viewed':'সম্প্রতি দেখা','Favorites':'প্রিয়','Nothing here yet.':'এখনো কিছু নেই।',
+'Open':'খুলুন','Download':'ডাউনলোড','Edit':'এডিট','Delete':'মুছুন','Save':'সেভ','＋ Add':'＋ যোগ করুন','＋ Add material':'＋ উপকরণ যোগ করুন','Title':'শিরোনাম','Description':'বিবরণ','Type':'ধরন','Category':'বিভাগ','Teacher':'শিক্ষক','Class number':'ক্লাস নম্বর','Class date':'ক্লাসের তারিখ','File':'ফাইল',
+'Sign in':'সাইন ইন','Sign out':'সাইন আউট','Submit':'জমা দিন','Post homework':'হোমওয়ার্ক দিন','Save comment':'মন্তব্য সেভ','No homework yet.':'এখনো কোনো হোমওয়ার্ক নেই।','Sign in to see and submit homework.':'হোমওয়ার্ক দেখতে ও জমা দিতে সাইন ইন করুন।',
+'Detailed rules':'বিস্তারিত নিয়ম','Common mistakes':'সাধারণ ভুল','Status':'অবস্থা','All categories':'সব বিভাগ','All types':'সব ধরন'};
+let bn=false;
+try{bn=localStorage.getItem('lang')==='bn'}catch(x){}
+const b=document.createElement('button');
+document.querySelector('#nav').append(b);
+function run(){
+ b.textContent=bn?'🌐 EN':'🌐 বাং';
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ let n;
+ while(n=w.nextNode()){
+  const p=n.parentElement;
+  if(p===b||p.closest('script,#ed,textarea'))continue;
+  const en=n.en||n.nodeValue.trim();
+  if(!D[en])continue;
+  if(p.tagName==='OPTION')p.setAttribute('value',p.value);
+  n.en=en;
+  const t=bn?D[en]:en;
+  if(n.nodeValue!==t)n.nodeValue=t;
+ }
+}
+b.onclick=()=>{bn=!bn;try{localStorage.setItem('lang',bn?'bn':'en')}catch(x){}run()};
+new MutationObserver(run).observe(document.querySelector('#m'),{childList:true,subtree:true});
+run();
+})();
+</script></script></body></html>
