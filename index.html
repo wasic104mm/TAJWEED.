@@ -38,8 +38,8 @@ header h2,header .ar{color:#fff;text-shadow:0 2px 8px #000}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 // ===== PASTE YOUR SUPABASE DETAILS HERE =====
-const SB_URL='https://joulesikgyovrcwqarah.supabase.co', SB_KEY='sb_publishable_Rwde0IXhF0Mp9EoDc9nJFg_S5bXUOeB'; // Project URL and anon public key
-const TEACHER='wasic104mm@gmail.com'; // your teacher sign-in email
+const SB_URL='', SB_KEY=''; // Project URL and anon public key
+const TEACHER=''; // your teacher sign-in email
 // ============================================
 const sb=SB_URL&&SB_KEY?supabase.createClient(SB_URL,SB_KEY):null;let admin=!sb,me;
 // category | rows: Arabic ; English ; Bangla definition ; example ; reference
@@ -197,8 +197,11 @@ for(const c of 'صزس')MK[c]='জিহ্বার আগা ও সামন�
 for(const c of 'ظذث')MK[c]='জিহ্বার আগা ও উপরের সামনের দুই দাঁতের কিনারা';
 const sif=c=>{const h=(s)=>s.includes(c);const a=[h('فحثهشخصسكت')?'হামস':'জাহর',h('ءجدقطبكت')?'শিদ্দাহ':h('لنعمر')?'তাওয়াসসুত':'রিখওয়াহ',h('خصضغطقظ')?"ইস্তি'লা":'ইস্তিফাল',h('صضطظ')?'ইতবাক':'ইনফিতাহ'];
 for(const[s,n]of[['قطبجد','কলকলাহ'],['صزس','সফীর'],['وي','লীন (ফাতহার পর সাকিন হলে)'],['لر','ইনহিরাফ'],['ر','তাকরীর'],['ش','তাফাশশী'],['ض','ইস্তিতালাহ']])if(h(s))a.push(n);return a};
+const forms=c=>{if(c==='ء')return '<p>হামযা নিজে যুক্ত হয় না। শব্দে এর রূপ:</p><div class="ar" style="font-size:2.4em;text-align:center">أ &nbsp; إ &nbsp; ؤ &nbsp; ئ &nbsp; ء</div>';
+const J='\u200D',one='ادذرزو'.includes(c);
+return '<div dir="rtl" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center">'+[['একাকী',c],['শুরুতে',one?c:c+J],['মাঝে',one?J+c:J+c+J],['শেষে',J+c]].map(([n,f])=>`<div class="c" style="padding:6px"><div class="ar" style="font-size:2.6em">${f}</div><small>${n}</small></div>`).join('')+'</div>'+(one?'<small>এই হরফ পরের হরফের সাথে যুক্ত হয় না।</small>':'')};
 V.letters=c=>{let d='';if(c){const a=res().filter(r=>r.type==='Audio'&&String(r.tags||'').split(/[\s,،]+/).includes(c));
-d=`<div class="c"><div class="ar" style="font-size:4em;text-align:center">${c}</div><p><b>মাখরাজ:</b> ${MK[c]}</p><p><b>সিফাত:</b> ${sif(c).join(' · ')}</p>${a.map(r=>`<div class="c"><b>${e(r.title)}</b>${player(r)}</div>`).join('')||'<small>এই হরফের অডিও এখনো যোগ করা হয়নি।</small>'}</div>`}
+d=`<div class="c"><div class="ar" style="font-size:4em;text-align:center">${c}</div>${forms(c)}<p><b>মাখরাজ:</b> ${MK[c]}</p><p><b>সিফাত:</b> ${sif(c).join(' · ')}</p>${a.map(r=>`<div class="c"><b>${e(r.title)}</b>${player(r)}</div>`).join('')||'<small>এই হরফের অডিও এখনো যোগ করা হয়নি।</small>'}</div>`}
 return '<h3>হরফ বোর্ড</h3>'+d+'<div dir="rtl" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px">'+[...'ءابتثجحخدذرزسشصضطظعغفقكلمنهوي'].map(x=>`<button class="ar${x===c?' p':''}" data-go="letters|${x}">${x}</button>`).join('')+'</div>'};
 const b=document.createElement('button');b.dataset.go='letters';b.textContent='Letters';document.querySelector('#nav [data-go="learn"]').after(b);
 })();
