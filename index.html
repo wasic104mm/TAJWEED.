@@ -2,6 +2,7 @@
 <html lang="en" data-theme="dark"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مَكْتَبَةُ التَّجْوِيدِ | Tajweed Learning Hub</title>
+<link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-title" content="Tajweed Hub">
 <meta name="claude:search" content="A Tajweed classroom and resource library. Upload PDFs, audio, video and links, browse Tajweed rules with Bangla explanations, write notes and track revision. Emerald and gold.">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Serif+Bengali:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -37,8 +38,8 @@ header h2,header .ar{color:#fff;text-shadow:0 2px 8px #000}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 // ===== PASTE YOUR SUPABASE DETAILS HERE =====
-const SB_URL='https://joulesikgyovrcwqarah.supabase.co', SB_KEY='sb_publishable_Rwde0IXhF0Mp9EoDc9nJFg_S5bXUOeB'; // Project URL and anon public key
-const TEACHER='wasic104mm@gmail.com'; // your teacher sign-in email
+const SB_URL='', SB_KEY=''; // Project URL and anon public key
+const TEACHER=''; // your teacher sign-in email
 // ============================================
 const sb=SB_URL&&SB_KEY?supabase.createClient(SB_URL,SB_KEY):null;let admin=!sb,me;
 // category | rows: Arabic ; English ; Bangla definition ; example ; reference
@@ -185,7 +186,40 @@ badge();load();
 </script>
 <script>
 (()=>{
-const D={'Dashboard':'ড্যাশবোর্ড','Learn':'শিখুন','Library':'লাইব্রেরি','Audio':'অডিও','My Classes':'আমার ক্লাস','Notes':'নোট','Revision':'রিভিশন','Homework':'হোমওয়ার্ক','Notices':'নোটিশ','Post notice':'নোটিশ দিন','No notices yet.':'এখনো কোনো নোটিশ নেই।',
+const MK={'ء':'কণ্ঠনালীর শুরু (বুকের দিকের অংশ)','ه':'কণ্ঠনালীর শুরু (বুকের দিকের অংশ)','ع':'কণ্ঠনালীর মাঝখান','ح':'কণ্ঠনালীর মাঝখান','غ':'কণ্ঠনালীর উপরের অংশ (মুখের দিকে)','خ':'কণ্ঠনালীর উপরের অংশ (মুখের দিকে)','ا':'জাওফ: মুখ ও গলার খালি স্থান','ق':'জিহ্বার গোড়া ও তার উপরের তালু','ك':'জিহ্বার গোড়ার একটু সামনে ও উপরের তালু','ج':'জিহ্বার মাঝখান ও উপরের তালু','ش':'জিহ্বার মাঝখান ও উপরের তালু','ي':'জিহ্বার মাঝখান ও উপরের তালু (মাদ্দের ইয়া: জাওফ)','ض':'জিহ্বার পাশ ও উপরের মাড়ির দাঁত','ل':'জিহ্বার আগার দিকের কিনারা ও সামনের উপরের মাড়ি','ن':'জিহ্বার আগা ও উপরের মাড়ি, লামের একটু নিচে','ر':'জিহ্বার আগার পিঠ ও উপরের মাড়ি','ف':'নিচের ঠোঁটের ভেতরের অংশ ও উপরের দাঁতের আগা','ب':'দুই ঠোঁট মিলিয়ে','م':'দুই ঠোঁট মিলিয়ে, সাথে গুন্নাহ','و':'দুই ঠোঁট গোল করে (মাদ্দের ওয়াও: জাওফ)'};
+for(const c of 'طدت')MK[c]='জিহ্বার আগা ও উপরের সামনের দুই দাঁতের গোড়া';
+for(const c of 'صزس')MK[c]='জিহ্বার আগা ও সামনের নিচের দাঁতের কাছে';
+for(const c of 'ظذث')MK[c]='জিহ্বার আগা ও উপরের সামনের দুই দাঁতের কিনারা';
+const sif=c=>{const h=(s)=>s.includes(c);const a=[h('فحثهشخصسكت')?'হামস':'জাহর',h('ءجدقطبكت')?'শিদ্দাহ':h('لنعمر')?'তাওয়াসসুত':'রিখওয়াহ',h('خصضغطقظ')?"ইস্তি'লা":'ইস্তিফাল',h('صضطظ')?'ইতবাক':'ইনফিতাহ'];
+for(const[s,n]of[['قطبجد','কলকলাহ'],['صزس','সফীর'],['وي','লীন (ফাতহার পর সাকিন হলে)'],['لر','ইনহিরাফ'],['ر','তাকরীর'],['ش','তাফাশশী'],['ض','ইস্তিতালাহ']])if(h(s))a.push(n);return a};
+V.letters=c=>{let d='';if(c){const a=res().filter(r=>r.type==='Audio'&&String(r.tags||'').split(/[\s,،]+/).includes(c));
+d=`<div class="c"><div class="ar" style="font-size:4em;text-align:center">${c}</div><p><b>মাখরাজ:</b> ${MK[c]}</p><p><b>সিফাত:</b> ${sif(c).join(' · ')}</p>${a.map(r=>`<div class="c"><b>${e(r.title)}</b>${player(r)}</div>`).join('')||'<small>এই হরফের অডিও এখনো যোগ করা হয়নি।</small>'}</div>`}
+return '<h3>হরফ বোর্ড</h3>'+d+'<div dir="rtl" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px">'+[...'ءابتثجحخدذرزسشصضطظعغفقكلمنهوي'].map(x=>`<button class="ar${x===c?' p':''}" data-go="letters|${x}">${x}</button>`).join('')+'</div>'};
+const b=document.createElement('button');b.dataset.go='letters';b.textContent='Letters';document.querySelector('#nav [data-go="learn"]').after(b);
+})();
+</script>
+<script>
+(()=>{
+const DAILY=[
+['وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا','আর কুরআন তিলাওয়াত করুন ধীরে ধীরে, স্পষ্টভাবে।','সূরা আল-মুযযাম্মিল ৭৩:৪'],
+['خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ','তোমাদের মধ্যে সর্বোত্তম সে, যে কুরআন শেখে ও শেখায়।','সহীহ বুখারী ৫০২৭'],
+['وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ','আমি কুরআনকে উপদেশের জন্য সহজ করেছি, অতএব কোনো উপদেশ গ্রহণকারী আছে কি?','সূরা আল-কামার ৫৪:১৭'],
+['اقْرَءُوا الْقُرْآنَ فَإِنَّهُ يَأْتِي يَوْمَ الْقِيَامَةِ شَفِيعًا لِأَصْحَابِهِ','তোমরা কুরআন পড়ো, কিয়ামতের দিন তা তার সঙ্গীদের জন্য সুপারিশকারী হয়ে আসবে।','সহীহ মুসলিম ৮০৪'],
+['وَقُل رَّبِّ زِدْنِي عِلْمًا','বলুন, হে আমার রব! আমার জ্ঞান বাড়িয়ে দিন।','সূরা ত্বা-হা ২০:১১৪'],
+['إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ','সকল আমল নিয়তের উপর নির্ভরশীল।','সহীহ বুখারী ১'],
+['إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ','নিশ্চয়ই এই কুরআন সবচেয়ে সঠিক পথ দেখায়।','সূরা আল-ইসরা ১৭:৯'],
+['مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ','যে ইলম অর্জনের পথে চলে, আল্লাহ তার জন্য জান্নাতের পথ সহজ করে দেন।','সহীহ মুসলিম ২৬৯৯'],
+['أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ','জেনে রাখো, আল্লাহর স্মরণেই অন্তর প্রশান্ত হয়।','সূরা আর-রা\'দ ১৩:২৮'],
+['الدِّينُ النَّصِيحَةُ','দ্বীন হলো কল্যাণকামিতা।','সহীহ মুসলিম ৫৫']];
+const home=V.home;
+V.home=()=>{const now=new Date(),f=(l,o={})=>new Intl.DateTimeFormat(l,{day:'numeric',month:'long',year:'numeric',...o}).format(now);
+const d=DAILY[Math.floor((now.getTime()-now.getTimezoneOffset()*6e4)/864e5)%DAILY.length];
+return `<div class="c" style="text-align:center"><b>${f('bn-BD',{weekday:'long'})}</b><br><small>হিজরি: ${f('bn-BD-u-ca-islamic-umalqura')}</small></div><div class="c" style="text-align:center"><h3>আজকের আয়াত / হাদিস</h3><div class="ar">${d[0]}</div><p>${d[1]}</p><small>${d[2]}</small></div>`+home()};
+})();
+</script>
+<script>
+(()=>{
+const D={'Letters':'হরফ বোর্ড','Dashboard':'ড্যাশবোর্ড','Learn':'শিখুন','Library':'লাইব্রেরি','Audio':'অডিও','My Classes':'আমার ক্লাস','Notes':'নোট','Revision':'রিভিশন','Homework':'হোমওয়ার্ক','Notices':'নোটিশ','Post notice':'নোটিশ দিন','No notices yet.':'এখনো কোনো নোটিশ নেই।',
 '＋ Quick upload':'＋ দ্রুত আপলোড','Resources':'রিসোর্স','PDF files':'PDF ফাইল','Video lectures':'ভিডিও লেকচার','Class notes':'ক্লাস নোট','Recently added':'সম্প্রতি যোগ হয়েছে','Recently viewed':'সম্প্রতি দেখা','Favorites':'প্রিয়','Nothing here yet.':'এখনো কিছু নেই।',
 'Open':'খুলুন','Download':'ডাউনলোড','Edit':'এডিট','Delete':'মুছুন','Save':'সেভ','＋ Add':'＋ যোগ করুন','＋ Add material':'＋ উপকরণ যোগ করুন','Title':'শিরোনাম','Description':'বিবরণ','Type':'ধরন','Category':'বিভাগ','Teacher':'শিক্ষক','Class number':'ক্লাস নম্বর','Class date':'ক্লাসের তারিখ','File':'ফাইল',
 'Sign in':'সাইন ইন','Sign out':'সাইন আউট','Submit':'জমা দিন','Post homework':'হোমওয়ার্ক দিন','Save comment':'মন্তব্য সেভ','No homework yet.':'এখনো কোনো হোমওয়ার্ক নেই।','Sign in to see and submit homework.':'হোমওয়ার্ক দেখতে ও জমা দিতে সাইন ইন করুন।',
