@@ -38,8 +38,8 @@ header h2,header .ar{color:#fff;text-shadow:0 2px 8px #000}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 // ===== PASTE YOUR SUPABASE DETAILS HERE =====
-const SB_URL='https://joulesikgyovrcwqarah.supabase.co', SB_KEY='sb_publishable_Rwde0IXhF0Mp9EoDc9nJFg_S5bXUOeB'; // Project URL and anon public key
-const TEACHER='wasic104mm@gmail.com'; // your teacher sign-in email
+const SB_URL='', SB_KEY=''; // Project URL and anon public key
+const TEACHER=''; // your teacher sign-in email
 // ============================================
 const sb=SB_URL&&SB_KEY?supabase.createClient(SB_URL,SB_KEY):null;let admin=!sb,me;
 // category | rows: Arabic ; English ; Bangla definition ; example ; reference
@@ -222,7 +222,7 @@ const DAILY=[
 const home=V.home;
 V.home=()=>{const now=new Date(),f=(l,o={})=>new Intl.DateTimeFormat(l,{day:'numeric',month:'long',year:'numeric',...o}).format(now);
 const d=DAILY[Math.floor((now.getTime()-now.getTimezoneOffset()*6e4)/864e5)%DAILY.length];
-return `<div class="c" style="text-align:center"><b>${f('bn-BD',{weekday:'long'})}</b><br><small>হিজরি: ${f('bn-BD-u-ca-islamic-umalqura').replace(' যুগ',' হিজরি')}</small></div><div class="c" style="text-align:center"><h3>আজকের আয়াত / হাদিস</h3><div class="ar">${d[0]}</div><p>${d[1]}</p><small>${d[2]}</small></div>`+home()};
+return `<div class="c" style="text-align:center"><b>${f('bn-BD',{weekday:'long'})}</b><br><small>হিজরি: ${f('bn-BD-u-ca-islamic-umalqura').replace(' যুগ',' হিজরি')}</small></div><div id="daily" class="c" style="text-align:center"><h3>আজকের আয়াত / হাদিস</h3><div class="ar">${d[0]}</div><p>${d[1]}</p><small>${d[2]}</small><br><button id="shareAyah">📤 শেয়ার / সেভ</button></div>`+home()};
 })();
 </script>
 <script>
@@ -251,4 +251,38 @@ b.onclick=()=>{bn=!bn;try{localStorage.setItem('lang',bn?'bn':'en')}catch(x){}ru
 run();
 })();
 </script>
-<script src="extra.js"></script></body></html>
+<style>
+:root[data-theme="dark"]{--card:#17140f;--ln:#5c4a22;--g:#e8c268;--tx:#f8efdc}
+header{border-bottom-color:#e8c268}
+#splash{position:fixed;inset:0;z-index:99;background:#151313;display:grid;place-items:center;animation:bye .6s 1.4s forwards}
+#splash img{width:min(60vw,260px);animation:rise 1s both}
+@keyframes bye{to{opacity:0;visibility:hidden}}@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+#m>*{animation:rise .35s both}button.c,.grid>.c,.menu button{transition:transform .15s}button.c:hover,.grid>.c:hover,.c:active,.menu button:active{transform:translateY(-3px)}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.menu button{background:var(--card);border-top:3px solid #e8c268;padding:14px 4px;white-space:normal}.menu b{display:block;font-size:2em}
+.ring{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;margin:auto;background:radial-gradient(var(--card) 57%,transparent 59%),conic-gradient(#e8c268 calc(var(--p)*1%),var(--ln) 0)}
+@media(max-width:700px){nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:#17140f;border-top:1px solid #e8c268;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));justify-content:flex-start}nav button{background:#17140f;color:#f8efdc;border-color:#5c4a22}main{padding-bottom:90px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
+</style>
+<div id="splash"><img src="icon.png" alt="Tajweed"></div>
+<script>
+(()=>{
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(x){return d}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(x){}};
+const prev=V.home;
+V.home=()=>{const done=R.filter(x=>st(x.id).s==='Studied'),p=Math.round(done.length*100/R.length);
+return '<div class="menu">'+[['learn','📖','Learn'],['letters','🔤','Letters'],['audio','🎧','Audio'],['library','📚','Library'],['hw','📝','Homework'],['classes','🎓','My Classes']].map(([g,i,n])=>`<button data-go="${g}"><b>${i}</b><span>${n}</span></button>`).join('')+`</div><div class="c" style="text-align:center"><div class="ring" style="--p:${p}"><b>${p}%</b></div><small>অগ্রগতি</small></div>`+prev()};
+let z=get('zoom',1);const size=d=>{z=Math.min(1.6,Math.max(.8,z+d));m.style.zoom=z;set('zoom',z)};size(0);
+for(const[t,d]of[['A−',-.1],['A+',.1]]){const b=document.createElement('button');b.textContent=t;b.onclick=()=>size(d);$('#nav').append(b)}
+document.addEventListener('click',async ev=>{if(!ev.target.closest('#shareAyah'))return;
+const box=$('#daily'),parts=['.ar','p','small'].map(q=>box.querySelector(q).textContent);
+await document.fonts.ready;
+const c=document.createElement('canvas');c.width=c.height=1080;const g=c.getContext('2d');
+g.fillStyle='#151313';g.fillRect(0,0,1080,1080);g.strokeStyle='#e8c268';g.lineWidth=6;g.strokeRect(40,40,1000,1000);g.textAlign='center';
+let y=250;[['64px Amiri','#e8c268',110,true],['40px "Noto Serif Bengali"','#f8efdc',68],['32px "Noto Serif Bengali"','#c9a86a',60]].forEach(([font,col,h,rtl],i)=>{g.font=font;g.fillStyle=col;g.direction=rtl?'rtl':'ltr';let line='';for(const w of parts[i].split(' ')){const t=line?line+' '+w:w;if(line&&g.measureText(t).width>900){g.fillText(line,540,y);y+=h;line=w}else line=t}g.fillText(line,540,y);y+=h+50});
+g.font='30px serif';g.fillStyle='#e8c268';g.fillText('Tajweed Corner',540,990);
+c.toBlob(async blob=>{const file=new File([blob],'ayah.png',{type:'image/png'});
+if(navigator.canShare?.({files:[file]}))try{await navigator.share({files:[file]})}catch(x){}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ayah.png';a.click()}})});
+})();
+</script>
+<script src="extra.js"></script>
+</body></html>
