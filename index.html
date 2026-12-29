@@ -33,9 +33,10 @@ audio{width:100%}small{opacity:.7}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 // ===== PASTE YOUR SUPABASE DETAILS HERE =====
-const SB_URL='https://joulesikgyovrcwqarah.supabase.co', SB_KEY='sb_publishable_Rwde0IXhF0Mp9EoDc9nJFg_S5bXUOeB'; // Project URL and anon public key
+const SB_URL='', SB_KEY=''; // Project URL and anon public key
+const TEACHER=''; // your teacher sign-in email
 // ============================================
-const sb=SB_URL&&SB_KEY?supabase.createClient(SB_URL,SB_KEY):null;let admin=!sb;
+const sb=SB_URL&&SB_KEY?supabase.createClient(SB_URL,SB_KEY):null;let admin=!sb,me;
 // category | rows: Arabic ; English ; Bangla definition ; example ; reference
 const DATA=`Introduction to Tajweed
 التَّجْوِيد;Definition of Tajweed;প্রত্যেক হরফকে তার মাখরাজ থেকে হক ও মুস্তাহাক আদায় করে পড়া।
@@ -136,9 +137,27 @@ const dataBlob=s=>{const[h,b]=s.split(',');return new Blob([Uint8Array.from(atob
 document.addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target,o=Object.fromEntries(new FormData(f)),old=items.get('res:'+f.dataset.id)||{},file=o.file;delete o.file;const id=old.id||''+Date.now();const r={...old,...o,id,added:old.added||Date.now()};if(file&&file.size){r.file=file;r.name=file.name}r.title=r.title||r.name||'Untitled';tx('res:'+id,r);go('view|'+id)});
 $('#nav').innerHTML=[['home','Dashboard'],['learn','Learn'],['library','Library'],['audio','Audio'],['classes','My Classes'],['notes','Notes'],['track','Revision']].map(x=>`<button data-go="${x[0]}">${x[1]}</button>`).join('')+'<button id="th">☾</button>';
 $('#th').onclick=()=>{const h=document.documentElement,dark=h.dataset.theme?h.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;h.dataset.theme=dark?'light':'dark'};
-const login=()=>{m.innerHTML='<form id="lg" class="c full"><h3>Teacher sign in</h3><input name="email" type="email" placeholder="Email"><input name="password" type="password" placeholder="Password"><button class="p">Sign in</button></form>';$('#lg').onsubmit=async ev=>{ev.preventDefault();ev.stopPropagation();const r=await sb.auth.signInWithPassword(Object.fromEntries(new FormData(ev.target)));if(r.error)alertBar(r.error.message);else{history.replaceState(null,'',location.pathname);location.reload()}}};
-const cloud=async()=>{admin=!!(await sb.auth.getSession()).data.session;document.body.classList.toggle('ro',!admin);
+const login=()=>{m.innerHTML='<form id="lg" class="c full"><h3>Sign in</h3><input name="email" type="email" placeholder="Email"><input name="password" type="password" placeholder="Password"><button class="p">Sign in</button></form>';$('#lg').onsubmit=async ev=>{ev.preventDefault();ev.stopPropagation();const r=await sb.auth.signInWithPassword(Object.fromEntries(new FormData(ev.target)));if(r.error)alertBar(r.error.message);else{history.replaceState(null,'',location.pathname);location.reload()}}};
+const cloud=async()=>{me=(await sb.auth.getSession()).data.session?.user;admin=me?.email?.toLowerCase()===TEACHER.toLowerCase();document.body.classList.toggle('ro',!admin);
 for(const k of [...items.keys()])if(k.startsWith('res:'))items.delete(k);
 const r=await sb.from('resources').select();ok(r);for(const{id,data}of r.data){if(id.startsWith('rule:')){const k='st:'+id.slice(5);items.set(k,{...items.get(k),...data})}else items.set('res:'+id,{...data,...items.get('my:'+id),id})}};
 (async()=>{try{db=await new Promise((y,n)=>{const r=indexedDB.open('tajweed',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>y(r.result);r.onerror=n});await new Promise((y,n)=>{const r=db.transaction('kv').objectStore('kv').openCursor();r.onsuccess=()=>{const c=r.result;if(c){items.set(c.key,c.value);c.continue()}else y()};r.onerror=n})}catch(x){db=null}if(sb)try{await cloud()}catch(x){alertBar('Could not load the online library.')}if(sb&&location.hash==='#admin'&&!admin)login();else show();if(!db)alertBar('Demo mode: this browser is not saving data.');dl=await window.claude?.use?.('downloads')||null})();
+</script><script>
+const hbox=()=>$('#hwbox'),run=async q=>{const r=await q;if(r.error)throw r.error;return r.data};
+V.hw=()=>{setTimeout(loadHw);return '<h3>Homework</h3><div id="hwbox">Loading…</div>'};
+async function loadHw(){const b=hbox();if(!b)return;
+if(!sb){b.textContent='Connect Supabase to use homework.';return}
+if(!me){b.innerHTML='<p>Sign in to see and submit homework.</p><button class="p" data-hw="login">Sign in</button>';return}
+try{const hw=await run(sb.from('homework').select().order('created_at',{ascending:false})),subs=await run(sb.from('submissions').select().order('created_at'));
+const links={};for(const x of subs)if(x.path){const r=await sb.storage.from('homework').createSignedUrl(x.path,3600,{download:true});links[x.id]=r.data?.signedUrl}
+const sub=x=>`<div class="c">${admin?`<b>${e(x.email)}</b><br>`:''}<span dir="auto" style="white-space:pre-wrap">${e(x.answer)}</span>${links[x.id]?`<br><a href="${e(links[x.id])}" style="color:var(--g)">Download file</a>`:''}${admin?`<textarea id="c${x.id}" rows="2" style="width:100%" placeholder="Comment">${e(x.comment)}</textarea><button data-hw="comment" data-id="${x.id}">Save comment</button>`:`<p>Teacher: ${e(x.comment||'Not checked yet')}</p>`}</div>`;
+b.innerHTML=`<p><small>${e(me.email)}</small> <button data-hw="out">Sign out</button></p>`+(admin?'<form class="c full" data-new><input name="title" required placeholder="Homework title"><textarea name="body" rows="3" dir="auto" placeholder="Instructions"></textarea><label>Due date <input type="date" name="due"></label><button class="p">Post homework</button></form>':'')+(hw.map(h=>`<div class="c"><h3>${e(h.title)}</h3><p dir="auto" style="white-space:pre-wrap">${e(h.body)}</p><small>${h.due?'Due '+e(h.due):''}</small>${subs.filter(x=>x.homework_id===h.id).map(sub).join('')}${admin?`<button data-hw="del" data-id="${h.id}">Delete homework</button>`:`<form class="full" data-sub="${h.id}"><textarea name="answer" rows="3" dir="auto" placeholder="Your answer"></textarea><label>File: audio, PDF or photo<br><input type="file" name="file" accept="audio/*,image/*,application/pdf"></label><button class="p">Submit</button></form>`}</div>`).join('')||'<p>No homework yet.</p>')}
+catch(x){b.textContent='Could not load homework: '+x.message}}
+document.addEventListener('submit',async ev=>{const f=ev.target,n=f.hasAttribute('data-new'),h=f.dataset.sub;if(!n&&!h)return;ev.preventDefault();ev.stopImmediatePropagation();const btn=f.querySelector('button');btn.disabled=true;
+try{const o=Object.fromEntries(new FormData(f));if(n)await run(sb.from('homework').insert({title:o.title,body:o.body,due:o.due||null}));
+else{const file=o.file;let path=null;if(!o.answer.trim()&&!file.size)throw Error('Write an answer or choose a file.');if(file.size){path=me.id+'/'+Date.now()+'-'+file.name.replace(/[^\w.-]/g,'_');await run(sb.storage.from('homework').upload(path,file))}await run(sb.from('submissions').insert({homework_id:+h,answer:o.answer,path}))}
+loadHw()}catch(x){btn.disabled=false;alertBar(x.message)}},true);
+document.addEventListener('click',async ev=>{const t=ev.target.closest('[data-hw]');if(!t)return;const{hw,id}=t.dataset;
+try{if(hw==='login')login();else if(hw==='out'){await sb.auth.signOut();location.reload()}else if(hw==='comment'){await run(sb.from('submissions').update({comment:$('#c'+id).value}).eq('id',id));t.textContent='Saved ✓'}else if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Tap again to delete'}else{await run(sb.from('homework').delete().eq('id',id));loadHw()}}catch(x){alertBar(x.message)}});
+$('#th').insertAdjacentHTML('beforebegin','<button data-go="hw">Homework</button>');
 </script></body></html>
