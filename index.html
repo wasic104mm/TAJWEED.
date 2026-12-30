@@ -38,8 +38,8 @@ header h2,header .ar{color:#fff;text-shadow:0 2px 8px #000}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 // ===== PASTE YOUR SUPABASE DETAILS HERE =====
-const SB_URL='https://joulesikgyovrcwqarah.supabase.co', SB_KEY='sb_publishable_Rwde0IXhF0Mp9EoDc9nJFg_S5bXUOeB'; // Project URL and anon public key
-const TEACHER='wasic104mm@gmail.com'; // your teacher sign-in email
+const SB_URL='', SB_KEY=''; // Project URL and anon public key
+const TEACHER=''; // your teacher sign-in email
 // ============================================
 const sb=SB_URL&&SB_KEY?supabase.createClient(SB_URL,SB_KEY):null;let admin=!sb,me;
 // category | rows: Arabic ; English ; Bangla definition ; example ; reference
@@ -121,12 +121,13 @@ const res=()=>all('res:').sort((a,b)=>b.added-a.added),st=id=>items.get('st:'+id
 const opt=(a,v,first)=>(first?`<option value="">${first}</option>`:'')+a.map(x=>`<option ${x===v?'selected':''}>${e(x)}</option>`).join('');
 const card=r=>`<div class="c"><b>${e(r.title)}</b><br><small>${e(r.type)} · ${e(r.rule||r.cat)}${r.cls?' · Class '+e(r.cls):''}</small><br><button data-go="view|${r.id}">Open</button> <button data-fav="${r.id}">${r.fav?'★':'☆'}</button></div>`;
 const list=a=>a.length?`<div class="grid">${a.map(card).join('')}</div>`:'<p><small>Nothing here yet.</small></p>';
+const inline=a=>a.map(r=>`<div class="c"><b>${e(r.title)}</b><br>${r.type==='Audio'?player(r):r.file&&r.type==='Image'?`<img src="${url(r.file)}" alt="">`:r.file&&r.type==='Video'?`<video controls playsinline src="${url(r.file)}"></video>`:''}${r.notes?`<p dir="auto" style="white-space:pre-wrap">${e(r.notes)}</p>`:''}<button data-go="view|${r.id}">বিস্তারিত / Edit</button></div>`).join('')||'<p><small>Nothing here yet.</small></p>';
 const match=r=>{const x=R.find(y=>y.id===r.rule)||{};return(!fc||r.cat===fc)&&(!ft||r.type===ft)&&[r.title,r.desc,r.tags,r.teacher,'class '+r.cls,r.rule,r.cat,r.notes,x.ar,x.bn].join(' ').toLowerCase().includes(q.toLowerCase())};
 const found=()=>{const k=q.toLowerCase(),rr=q?R.filter(x=>[x.ar,x.en,x.n,x.bn,x.cat].join(' ').toLowerCase().includes(k)):[];return rr.map(x=>`<button data-go="rule|${e(x.id)}">${e(x.en)}</button> `).join('')+list(res().filter(match))};
 const V={
 home(){const a=res(),n=t=>a.filter(r=>r.type===t).length;return`<h3>Assalamu Alaikum! Welcome to Your Tajweed Corner.</h3><button class="p" data-go="form">＋ Quick upload</button><p></p><div class="grid">${[['Resources',a.length],['PDF files',n('PDF')],['Audio',n('Audio')],['Video lectures',n('Video')+n('YouTube')],['Class notes',n('Class note')]].map(x=>`<div class="c"><h2>${x[1]}</h2>${x[0]}</div>`).join('')}</div><h3>Recently added</h3>${list(a.slice(0,6))}<h3>Recently viewed</h3>${list(a.filter(r=>r.seen).sort((x,y)=>y.seen-x.seen).slice(0,6))}<h3>Favorites</h3>${list(a.filter(r=>r.fav))}<p><button data-act="export">Export backup</button> <label>Restore backup <input type="file" id="imp" accept=".json"></label></p><p><small>${sb?'Shared library from your teacher. Notes and revision stay on your own device.':'Files are saved only in this browser on this device. Keep your originals and backups.'}</small></p>`},
 learn(){return CATS.map(c=>`<h3>${e(CN[CATS.indexOf(c)])}</h3><div class="grid">${R.filter(x=>x.cat===c).map(x=>`<button class="c" data-go="rule|${e(x.id)}" style="white-space:normal"><div class="ar">${x.ar}</div>${e(x.n)}<br><small>${e(st(x.id).s||'')}</small></button>`).join('')}</div>`).join('')},
-rule(id){const x=R.find(y=>y.id===id),s=st(id),a=res().filter(r=>r.rule===id);return`<button data-go="learn">← ফিরে যান</button><p></p><div class="c"><div class="ar">${x.ar}</div><h2>${e(x.n)}</h2><p lang="bn">${e(x.bn)}</p>${x.ex?`<div class="ar">${x.ex}</div><small>${e(x.ref)}</small>`:''}</div><div class="c full" data-st="${e(id)}">${[['detail','Detailed rules'],['mist','Common mistakes'],['teach','Teacher’s comments']].map(f=>`<label>${f[1]}<br><textarea ${admin?'':'readonly'} data-k="${f[0]}" rows="3" style="width:100%">${e(s[f[0]])}</textarea></label>`).join('')}<label>Status <select data-k="s">${opt(STAT,s.s)}</select></label><label>Revise on <input type="date" data-k="date" value="${e(s.date)}"></label><label>Practice progress <input type="range" data-k="prog" value="${+s.prog||0}"></label></div>${['Audio','PDF','Class note'].map(t=>`<h3>Related: ${t}</h3>${list(a.filter(r=>r.type===t))}`).join('')}<h3>Other materials</h3>${list(a.filter(r=>!['Audio','PDF','Class note'].includes(r.type)))}<button class="p" data-go="form||${e(id)}">＋ Add material</button>`},
+rule(id){const x=R.find(y=>y.id===id),s=st(id),a=res().filter(r=>r.rule===id);return`<button data-go="learn">← ফিরে যান</button><p></p><div class="c"><div class="ar">${x.ar}</div><h2>${e(x.n)}</h2><p lang="bn">${e(x.bn)}</p>${x.ex?`<div class="ar">${x.ex}</div><small>${e(x.ref)}</small>`:''}</div><div class="c full" data-st="${e(id)}">${[['detail','Detailed rules'],['mist','Common mistakes'],['teach','Teacher’s comments']].map(f=>`<label>${f[1]}<br><textarea ${admin?'':'readonly'} data-k="${f[0]}" rows="3" style="width:100%">${e(s[f[0]])}</textarea></label>`).join('')}<label>Status <select data-k="s">${opt(STAT,s.s)}</select></label><label>Revise on <input type="date" data-k="date" value="${e(s.date)}"></label><label>Practice progress <input type="range" data-k="prog" value="${+s.prog||0}"></label></div>${['Audio','PDF','Class note'].map(t=>`<h3>Related: ${t}</h3>${inline(a.filter(r=>r.type===t))}`).join('')}<h3>Other materials</h3>${inline(a.filter(r=>!['Audio','PDF','Class note'].includes(r.type)))}<button class="p" data-go="form||${e(id)}">＋ Add material</button>`},
 library(){return`<div class="full"><input id="q" placeholder="Search: rule, العربية, বাংলা, class, teacher, tag" value="${e(q)}"><div><select id="fc">${opt(CATS,fc,'All categories')}</select> <select id="ft">${opt(TYPES,ft,'All types')}</select> <button class="p" data-go="form">＋ Add</button></div></div><div id="out">${found()}</div>`},
 audio(){const a=res().filter(r=>r.type==='Audio');return'<h3>Audio library</h3>'+(a.length?a.map(r=>`<div class="c"><b>${e(r.title)}</b><br><small>${e(r.rule||r.cat)}</small>${player(r)}<button data-go="view|${r.id}">Details</button></div>`).join(''):'<p>Upload MP3 recordings to see them here.</p><button class="p" data-go="form">＋ Add audio</button>')},
 classes(){const a=res().filter(r=>r.cls);return'<h3>My Classes</h3>'+([...new Set(a.map(r=>r.cls))].sort((x,y)=>x-y).map(c=>{const g=a.filter(r=>r.cls===c);return`<h3>Class ${e(c)}</h3><p><small>${e([...new Set(g.flatMap(r=>[r.date,r.rule||r.cat,r.teacher,r.hw&&'Homework: '+r.hw]).filter(Boolean))].join(' · '))}</small></p>${list(g)}`}).join('')||'<p>Add a class number to a resource and it appears here.</p>')},
@@ -201,9 +202,15 @@ for(const[s,n]of[['قطبجد','কলকলাহ'],['صزس','সফীর'],[
 const forms=c=>{if(c==='ء')return '<p>হামযা নিজে যুক্ত হয় না। শব্দে এর রূপ:</p><div class="ar" style="font-size:2.4em;text-align:center">أ &nbsp; إ &nbsp; ؤ &nbsp; ئ &nbsp; ء</div>';
 const J='\u200D',one='ادذرزو'.includes(c);
 return '<div dir="rtl" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center">'+[['একাকী',c],['শুরুতে',one?c:c+J],['মাঝে',one?J+c:J+c+J],['শেষে',J+c]].map(([n,f])=>`<div class="c" style="padding:6px"><div class="ar" style="font-size:2.6em">${f}</div><small>${n}</small></div>`).join('')+'</div>'+(one?'<small>এই হরফ পরের হরফের সাথে যুক্ত হয় না।</small>':'')};
-V.letters=c=>{let d='';if(c){const a=res().filter(r=>r.type==='Audio'&&String(r.tags||'').split(/[\s,،]+/).includes(c));
+V.letters=c=>{let d='';
+const au=x=>res().filter(r=>r.type==='Audio'&&String(r.tags||'').split(/[\s,،]+/).includes(x));
+const pairs=['س-ص','ت-ط','ذ-ظ','ق-ك','ه-ح','ء-ع'];
+const bar='<h3>কাছাকাছি হরফ অনুশীলন</h3><div dir="rtl">'+pairs.map(p=>`<button class="ar" data-go="letters|${p}">${p.replace('-',' / ')}</button>`).join(' ')+'</div><p></p>';
+if(c&&c[1]==='-'){const two=c.split('-');d=two.map(x=>`<div class="c"><div class="ar" style="font-size:3.5em;text-align:center">${x}</div><p><b>মাখরাজ:</b> ${MK[x]}</p><p><b>সিফাত:</b> ${sif(x).join(' · ')}</p>${au(x).map(r=>`<div class="c">${e(r.title)}${player(r)}</div>`).join('')||'<small>অডিও যোগ করা হয়নি।</small>'}</div>`).join('');
+d='<div class="grid">'+d+'</div><div class="c" style="text-align:center"><b>শুনে চিনুন</b><br><button class="p" data-quiz="'+c+'">▶ শোনান</button> '+two.map(x=>`<button class="ar" data-ans="${x}">${x}</button>`).join(' ')+'<p id="qres"></p></div>'}
+else if(c){const a=res().filter(r=>r.type==='Audio'&&String(r.tags||'').split(/[\s,،]+/).includes(c));
 d=`<div class="c"><div class="ar" style="font-size:4em;text-align:center">${c}</div>${forms(c)}<p><b>মাখরাজ:</b> ${MK[c]}</p><p><b>সিফাত:</b> ${sif(c).join(' · ')}</p>${a.map(r=>`<div class="c"><b>${e(r.title)}</b>${player(r)}</div>`).join('')||'<small>এই হরফের অডিও এখনো যোগ করা হয়নি।</small>'}</div>`}
-return '<h3>হরফ বোর্ড</h3>'+d+'<div dir="rtl" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px">'+[...'ءابتثجحخدذرزسشصضطظعغفقكلمنهوي'].map(x=>`<button class="ar${x===c?' p':''}" data-go="letters|${x}">${x}</button>`).join('')+'</div>'};
+return '<h3>হরফ বোর্ড</h3>'+bar+d+'<div dir="rtl" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px">'+[...'ءابتثجحخدذرزسشصضطظعغفقكلمنهوي'].map(x=>`<button class="ar${x===c?' p':''}" data-go="letters|${x}">${x}</button>`).join('')+'</div>'};
 const b=document.createElement('button');b.dataset.go='letters';b.textContent='Letters';document.querySelector('#nav [data-go="learn"]').after(b);
 })();
 </script>
@@ -283,6 +290,30 @@ let y=250;[['64px Amiri','#e8c268',110,true],['40px "Noto Serif Bengali"','#f8ef
 g.font='30px serif';g.fillStyle='#e8c268';g.fillText('Tajweed Corner',540,990);
 c.toBlob(async blob=>{const file=new File([blob],'ayah.png',{type:'image/png'});
 if(navigator.canShare?.({files:[file]}))try{await navigator.share({files:[file]})}catch(x){}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ayah.png';a.click()}})});
+})();
+</script>
+<script>
+(()=>{
+let right=null,snd=null;
+document.addEventListener('click',async ev=>{const q=ev.target.closest('[data-quiz]'),a=ev.target.closest('[data-ans]');
+if(q){const c=q.dataset.quiz.split('-'),has=x=>res().filter(r=>r.type==='Audio'&&r.file&&String(r.tags||'').split(/[\s,،]+/).includes(x));
+if(!c.every(x=>has(x).length)){$('#qres').textContent='দুটো হরফেরই অডিও আগে যোগ করতে হবে।';return}
+if(!right){right=c[Math.random()<.5?0:1];const l=has(right),f=l[Math.floor(Math.random()*l.length)].file;snd=new Audio(typeof f==='string'?f:URL.createObjectURL(f))}
+$('#qres').textContent='কোন হরফটা শুনলেন?';snd.currentTime=0;snd.play()}
+if(a&&right){$('#qres').textContent=a.dataset.ans===right?'✅ সঠিক! আবার ▶ চাপুন।':'❌ ভুল, সঠিক উত্তর: '+right;right=null}});
+addEventListener('popstate',()=>right=null);
+document.addEventListener('click',ev=>{if(ev.target.closest('[data-go]'))right=null});
+if(!sb)return;
+V.qa=()=>{setTimeout(load);return '<h3>প্রশ্নোত্তর</h3><div id="qbox">Loading…</div>'};
+async function load(){const b=$('#qbox');if(!b)return;const r=await sb.from('questions').select().order('id',{ascending:false});if(r.error){b.textContent=r.error.message;return}
+b.innerHTML=(me?'<div class="c full"><input id="qn" placeholder="আপনার নাম"><textarea id="qt" rows="3" dir="auto" placeholder="প্রশ্ন লিখুন"></textarea><button class="p" data-qa="ask">প্রশ্ন পাঠান</button><small>প্রশ্ন ও নাম সবাই দেখতে পাবে।</small></div>':'<p>প্রশ্ন করতে সাইন ইন করুন। <button data-qa="login">Sign in</button></p>')+(r.data.map(x=>`<div class="c"><p dir="auto" style="white-space:pre-wrap"><b>${e(x.name)}:</b> ${e(x.question)}</p>${admin?`<textarea id="a${x.id}" rows="3" dir="auto" style="width:100%">${e(x.answer)}</textarea><button data-qa="answer" data-id="${x.id}">উত্তর সেভ</button> <button data-qa="del" data-id="${x.id}">Delete</button>`:`<p dir="auto" style="white-space:pre-wrap">${x.answer?'✅ '+e(x.answer):'<small>উত্তরের অপেক্ষায়</small>'}</p>`}</div>`).join('')||'<p>এখনো কোনো প্রশ্ন নেই।</p>')}
+document.addEventListener('click',async ev=>{const t=ev.target.closest('[data-qa]');if(!t)return;const{qa,id}=t.dataset,tb=()=>sb.from('questions');let r;
+if(qa==='login')return login();
+if(qa==='ask'){const name=$('#qn').value.trim(),question=$('#qt').value.trim();if(!name||!question)return alertBar('নাম ও প্রশ্ন দুটোই লিখুন।');t.disabled=true;r=await tb().insert({name,question})}
+else if(qa==='answer')r=await tb().update({answer:$('#a'+id).value.trim()||null}).eq('id',id);
+else{if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Tap again';return}r=await tb().delete().eq('id',id)}
+if(r.error)alertBar(r.error.message);load()});
+const n=document.createElement('button');n.dataset.go='qa';n.textContent='❓ প্রশ্নোত্তর';$('#nav').append(n);
 })();
 </script>
 <script src="extra.js"></script>
