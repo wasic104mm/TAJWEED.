@@ -430,7 +430,7 @@ new MutationObserver(()=>{if(!$('#smart'))panel();}).observe(m,{childList:true})
 <script>
 (()=>{
 const BASE={name:'আল-ইখলাস',ayat:['قُلْ هُوَ اللَّهُ أَحَدٌ','اللَّهُ الصَّمَدُ','لَمْ يَلِدْ وَلَمْ يُولَدْ','وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ']};
-const RL={q:['কলকলাহ','#6cc4f5'],i:['ইদগাম','#c3a6ff'],k:['ইখফা','#6fe0a0'],z:['ইযহার','#ffe066'],t:['তাফখীম','#ffab66'],m:['মাদ্দ','#ff8a95']};
+const RL={q:['কলকলাহ','#6cc4f5'],i:['ইদগাম','#c3a6ff'],k:['ইখফা','#6fe0a0'],z:['ইযহার','#ffe066'],t:['তাফখীম','#ffab66'],m:['মাদ্দ','#ff8a95'],g:['গুন্নাহ','#ff5fd2'],b:['ইকলাব','#b5f23d']};
 document.head.insertAdjacentHTML('beforeend','<style>'+Object.entries(RL).map(([k,v])=>`::highlight(t_${k}){color:${v[1]}}.t_${k}{color:${v[1]}}`).join('')+'</style>');
 let cur='__ikhlas',brush='q',open=null,game=false,picked=new Set,step=-1,hide=false;
 const data=()=>({...(cur==='__ikhlas'?BASE:{name:'',ayat:[]}),marks:{},times:[],audio:null,...st(cur)});
