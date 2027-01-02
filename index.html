@@ -201,15 +201,18 @@ if(!sb)return;
 let list=[];
 const btn=document.createElement('button');btn.dataset.go='notice';document.querySelector('#nav').append(btn);
 const seen=()=>{try{return +localStorage.getItem('seenNotice')||0}catch(x){return 0}};
-const badge=()=>{const n=list.filter(x=>x.id>seen()).length;btn.textContent='📢 Notices'+(n?' ('+n+')':'')};
+const badge=()=>{const n=list.filter(x=>x.id>seen()).length;btn.textContent='📢 Announcements'+(n?' ('+n+')':'')};
 const load=async()=>{const r=await sb.from('notices').select().order('id',{ascending:false});if(r.error){badge();return alertBar(r.error.message)}list=r.data;badge()};
+const FM=/\n?\[\[file:(https:\/\/[^\]\s"<>]+)\]\]/g;
+const show_=body=>{const files=[...String(body).matchAll(FM)].map(f=>f[1]),text=String(body).replace(FM,'').trim();return (text?`<p dir="auto" style="white-space:pre-wrap">${e(text)}</p>`:'')+files.map(u=>{const x=u.split('.').pop().toLowerCase(),h=e(u);return (/^(jpe?g|png|gif|webp|heic)$/.test(x)?`<img src="${h}" alt="">`:/^(mp3|m4a|wav|ogg|aac|opus)$/.test(x)?`<audio controls src="${h}"></audio>`:/^(mp4|mov|webm|m4v)$/.test(x)?`<video controls playsinline src="${h}"></video>`:'')+`<p><a href="${h}?download" style="color:var(--g)">⬇ Download</a></p>`}).join('')};
 const draw=()=>{const box=document.querySelector('#nbox');if(!box)return;
-box.innerHTML=(admin?'<textarea id="ntext" rows="3" dir="auto" style="width:100%"></textarea><button class="p" data-n="post">Post notice</button>':'')+(list.map(x=>`<div class="c"><p dir="auto" style="white-space:pre-wrap">${e(x.body)}</p><small>${new Date(x.created_at).toLocaleDateString()}</small> ${admin?`<button data-n="${x.id}">Delete</button>`:''}</div>`).join('')||'<p>No notices yet.</p>');
+box.innerHTML=(admin?'<div class="c full"><textarea id="ntext" rows="3" dir="auto" placeholder="ঘোষণা লিখুন"></textarea><label>ছবি, অডিও, ভিডিও বা PDF<br><input type="file" id="nfile" multiple></label><button class="p" data-n="post">Post announcement</button></div>':'')+(list.map(x=>`<div class="c">${show_(x.body)}<small>${new Date(x.created_at).toLocaleDateString()}</small> ${admin?`<button data-n="${x.id}">Delete</button>`:''}</div>`).join('')||'<p>No announcements yet.</p>');
 try{localStorage.setItem('seenNotice',list[0]?.id||0)}catch(x){}badge()};
-V.notice=()=>{setTimeout(async()=>{await load();draw()});return '<h3>Notices</h3><div id="nbox">Loading…</div>'};
+V.notice=()=>{setTimeout(async()=>{await load();draw()});return '<h3>Announcements</h3><div id="nbox">Loading…</div>'};
 document.addEventListener('click',async ev=>{const t=ev.target.closest('[data-n]');if(!t)return;let r;
-if(t.dataset.n==='post'){const body=document.querySelector('#ntext').value.trim();if(!body)return;t.disabled=true;r=await sb.from('notices').insert({body})}
-else r=await sb.from('notices').delete().eq('id',t.dataset.n);
+if(t.dataset.n==='post'){let body=document.querySelector('#ntext').value.trim();const fs=[...document.querySelector('#nfile').files];if(!body&&!fs.length)return;t.disabled=true;t.textContent='Uploading…';
+for(const f of fs){const p='notices/'+Date.now()+'-'+f.name.replace(/[^\w.-]/g,'_'),u=await sb.storage.from('files').upload(p,f);if(u.error){t.disabled=false;t.textContent='Post announcement';return alertBar(u.error.message)}body+='\n[[file:'+sb.storage.from('files').getPublicUrl(p).data.publicUrl+']]'}r=await sb.from('notices').insert({body})}
+else{const old=list.find(x=>x.id==t.dataset.n),paths=[...String(old?.body).matchAll(FM)].map(f=>f[1].split('/files/')[1]).filter(Boolean);r=await sb.from('notices').delete().eq('id',t.dataset.n);if(!r.error&&paths.length)await sb.storage.from('files').remove(paths)}
 if(r.error)alertBar(r.error.message);await load();draw()});
 badge();load();
 })();
@@ -258,7 +261,7 @@ return `<div class="c" style="text-align:center"><b>${f('bn-BD',{weekday:'long'}
 </script>
 <script>
 (()=>{
-const D={'Letters':'হরফ বোর্ড','Dashboard':'ড্যাশবোর্ড','Learn':'শিখুন','Library':'লাইব্রেরি','Audio':'অডিও','My Classes':'আমার ক্লাস','Notes':'নোট','Revision':'রিভিশন','Homework':'হোমওয়ার্ক','Notices':'নোটিশ','Post notice':'নোটিশ দিন','No notices yet.':'এখনো কোনো নোটিশ নেই।',
+const D={'Letters':'হরফ বোর্ড','Dashboard':'ড্যাশবোর্ড','Learn':'শিখুন','Library':'লাইব্রেরি','Audio':'অডিও','My Classes':'আমার ক্লাস','Notes':'নোট','Revision':'রিভিশন','Homework':'হোমওয়ার্ক','Announcements':'ঘোষণা','Post announcement':'ঘোষণা দিন','No announcements yet.':'এখনো কোনো ঘোষণা নেই।',
 '＋ Quick upload':'＋ দ্রুত আপলোড','Resources':'রিসোর্স','PDF files':'PDF ফাইল','Video lectures':'ভিডিও লেকচার','Class notes':'ক্লাস নোট','Recently added':'সম্প্রতি যোগ হয়েছে','Recently viewed':'সম্প্রতি দেখা','Favorites':'প্রিয়','Nothing here yet.':'এখনো কিছু নেই।',
 'Open':'খুলুন','Download':'ডাউনলোড','Edit':'এডিট','Delete':'মুছুন','Save':'সেভ','＋ Add':'＋ যোগ করুন','＋ Add material':'＋ উপকরণ যোগ করুন','Title':'শিরোনাম','Description':'বিবরণ','Type':'ধরন','Category':'বিভাগ','Teacher':'শিক্ষক','Class number':'ক্লাস নম্বর','Class date':'ক্লাসের তারিখ','File':'ফাইল',
 'Sign in':'সাইন ইন','Sign out':'সাইন আউট','Submit':'জমা দিন','Post homework':'হোমওয়ার্ক দিন','Save comment':'মন্তব্য সেভ','No homework yet.':'এখনো কোনো হোমওয়ার্ক নেই।','Sign in to see and submit homework.':'হোমওয়ার্ক দেখতে ও জমা দিতে সাইন ইন করুন।',
